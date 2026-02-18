@@ -1,0 +1,16 @@
+- defaults:
+    link:
+      create: true
+      relink: true
+    shell: 
+      quiet: true
+
+- clean: ['~', '~/.config', '~/.gnupg']
+
+- link:
+    ~/.zsh: zsh
+    ~/.zshrc: zshrc
+    ~/.gitconfig: gitconfig
+
+- shell:
+  - [git submodule update --init --recursive, Installing submodules]
