@@ -49,7 +49,7 @@ _zplugin_load() {
 
     if [[ ! -d "$plugin_path" ]]; then
         mkdir -p "${plugin_path:h}"
-        echo "Installing ${namespace}/${repo}..."
+        #echo "Installing ${namespace}/${repo}..."
         #echo "running cmd: git clone --depth=1 $clone_url $plugin_path"
         mkdir -p "$plugin_path"
         git clone --depth=1 "$clone_url" "$plugin_path" || {
@@ -98,7 +98,6 @@ _zplugin_update() {
 }
 
 plugins=(
-    "zdharma-continuum/fast-syntax-highlighting"
     "zsh-users/zsh-autosuggestions"
     "zsh-users/zsh-history-substring-search"
     "git@code.8labs.io:cjames/taegis-zsh.git"
@@ -106,6 +105,7 @@ plugins=(
 
 # DISABLED PLUGINS
 # "jeffreytse/zsh-vi-mode")
+# "zdharma-continuum/fast-syntax-highlighting"
 # 
 for plugin in "${plugins[@]}"; do
     _zplugin_load "$plugin"
